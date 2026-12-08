@@ -1,0 +1,12 @@
+/*
+ * Inter is self-hosted and subsetted by scripts/build-fonts.mjs; its licence sits beside
+ * the file. Headlines use the system serif (Georgia, then Times New Roman), so no other
+ * font is loaded.
+ */
+@font-face {
+  font-family: Inter;
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}

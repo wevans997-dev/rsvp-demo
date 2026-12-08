@@ -1,0 +1,67 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Top level = local development and tests: a normal event site with an owner and plain
+  // guests. The deployed demo is under "env". Bindings and vars are not inherited by
+  // environments, so each one repeats them.
+  // No account_id here: set CLOUDFLARE_ACCOUNT_ID, or let Wrangler use the logged-in account.
+  "name": "rsvp-demo-local",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // /art holds the poster images, which only people past the event password may fetch.
+    "run_worker_first": ["/api/*", "/art/*"]
+  },
+  "observability": { "enabled": true },
+  // Local-only values. The password here is "letmein".
+  "vars": {
+    "APP_ENV": "local",
+    "SMS_MODE": "fake",
+    "EMAIL_MODE": "fake",
+    "BOT_CHECK": "off",
+    "EVENT_PASSWORD_HASH": "1c8bfe8f801d79745c4631d09fff36c82aa37fc4cce4fc946683d7b336b63032",
+    "SESSION_SECRET": "local-dev-only-not-a-secret",
+    "OWNER_PHONE": "+12025550100"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rsvp-demo-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "env": {
+    "demo": {
+      "name": "rsvp-demo",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "rsvp-demo.wevans.dev", "custom_domain": true }],
+      // The one secret, set with `wrangler secret put SESSION_SECRET --env demo`.
+      // Everything else is public on purpose: the password is shown on every screen.
+      // There are no text or email credentials, so this Worker cannot message anyone.
+      "vars": {
+        "APP_ENV": "demo",
+        "DEMO": "on",
+        "DEMO_PASSWORD": "summer",
+        // SHA-256 of DEMO_PASSWORD. Change the two together.
+        "EVENT_PASSWORD_HASH": "e83664255c6963e962bb20f9fcfaad1b570ddf5da69f5444ed37e5260f3ef689",
+        "SMS_MODE": "fake",
+        "EMAIL_MODE": "fake",
+        "BOT_CHECK": "off"
+      },
+      // Every night at 10:00 UTC (2 or 3 am Pacific) the sample data is put back.
+      "triggers": { "crons": ["0 10 * * *"] },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "rsvp-demo",
+          "database_id": "f9cab9ac-3d2e-479b-8a36-f1e90fe29fc1",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

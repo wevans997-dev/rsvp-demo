@@ -1,0 +1,63 @@
+/*
+ * Theme tokens: plum and gold. Colours, type and spacing used anywhere in the app come
+ * from here.
+ *
+ * The colour names are older than the palette. `--color-cyan` is the accent, now gold;
+ * `--color-pink`, `--color-orange` and `--color-lavender` are the rose, amber and mauve
+ * that status badges and Yes/Maybe/No cells use. The names are kept so the dashboard and
+ * planner styles keep working.
+ */
+:root {
+  color-scheme: dark;
+  --color-bg: #200e18;
+  --color-surface: #2a1520;
+  --color-raised: #3a2130;
+  --color-border: #a58a82;
+  --color-divider: #513642;
+  --color-text: #fff3e2;
+  --color-muted: #e0cbbb;
+  --color-cyan: #ebc685;
+  --color-cyan-hover: #f3d5a0;
+  --color-pink: #f58fa6;
+  --color-orange: #f5a25d;
+  --color-lavender: #dcc0ea;
+  --color-error: #ffb3bd;
+  --color-error-bg: #4d1a28;
+  --color-success-bg: #40301a;
+  --color-warning-bg: #4a2a1c;
+  /* Text and icons on a gold fill. */
+  --color-on-accent: #301924;
+  --color-gold: #ebc685;
+  --color-gold-italic: #edc994;
+  --color-gold-line: rgba(235, 198, 133, 0.28);
+  --color-masthead: #1c1017;
+  --color-focus: #96d5ca;
+  --button-start: #f3d5a0;
+  --button-end: #dcb67a;
+  --button-edge: #f5dda9;
+  --button-shadow: #896540;
+  --font-ui: "Inter", Arial, sans-serif;
+  /* System serif for headlines: no web font is loaded for it. */
+  --font-display: Georgia, "Times New Roman", serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --control-height: 52px;
+  /* A 3px ring, 3px clear of the control. For places that cannot use an outline. */
+  --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-focus);
+  --motion-fast: 160ms;
+  --motion-standard: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --guest-width: 480px;
+  --content-max: 1280px;
+}

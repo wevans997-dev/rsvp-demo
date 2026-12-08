@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+worker-configuration.d.ts
+test-results/
+playwright-report/
+*.log
+# Words that must never appear in this repository. See scripts/scrub-check.mjs.
+.scrub-terms
