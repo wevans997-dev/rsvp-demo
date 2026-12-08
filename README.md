@@ -68,3 +68,8 @@ Set by the `DEMO` variable (see `src/worker/demo.ts`):
 - no text or email is sent: the Worker has no credentials for either;
 - a cron trigger deletes everything and writes the sample event back each night;
 - new phone numbers are refused once 300 guests exist, until the next reset.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The bundled Inter font is under the SIL Open Font License
+(`src/web/assets/fonts/Inter-OFL.txt`).
